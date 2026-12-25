@@ -177,3 +177,77 @@ Rendered directly from the verified terminal stdout log (`reports/member1_execut
 3. `docs/screenshots/03_profiling_and_dq.png` — Null/distinct profiling summaries across all five datasets.
 4. `docs/screenshots/04_reconciliation_and_rejected.png` — Reconciliation summary table & sample rejected rows.
 5. `docs/screenshots/05_parquet_verification_and_outputs.png` — Parquet read-back verification & generated output files.
+
+---
+
+## Team Scope — Member 2 Implementation (Mission 3)
+
+**Role:** Member 2 – Data Integration Engineer  
+**Assigned Mission:** Mission 3 – Multi-Source Data Integration  
+**Pipeline Entrypoint:** `src/member2_integration.py`  
+**Unit & Integration Tests:** `tests/test_member2_integration.py` (7/7 `OK`)  
+**Member 3 Handover Doc:** [docs/member2_handover.md](docs/member2_handover.md)
+
+### What Member 2 Implements
+- Loads and inspects all five Member 1 cleaned Parquet datasets (`orders_clean`, `customers_clean`, `products_clean`, `payments_clean`, `deliveries_clean`) for schema, row counts, null counts, primary-key uniqueness, and 1:N foreign keys.
+- Executes validated multi-source joins at **`(order_id, product_id)`** order-line grain (`105,150` rows, `39` columns):
+  - `orders` × `customers` (`customer_id`) — Broadcast `LEFT JOIN` (excludes `customers.city` collision)
+  - `orders` × `products` (`product_id`) — Broadcast `LEFT JOIN`
+  - `orders` × `payments` (`order_id`) — **Pre-aggregated 1:1 per `order_id`** before `LEFT JOIN` (prevents 1:N revenue multiplication)
+  - `orders` × `deliveries` (`order_id`) — **Deterministic latest 1:1 per `order_id`** before `LEFT JOIN`
+- Cross-checks every join with `INNER JOIN` (matched rows) and `LEFT ANTI JOIN` (unmatched rows), never silently dropping unmatched or multi-record exceptions.
+- Reconciles row counts, distinct keys, gross/discount/net revenue, and payment amounts with zero variance, and logs the naive-join overstatement avoided (**+1,492** duplicate rows / **+21,295,609.44** inflated revenue prevented).
+
+### Execution Commands (Member 2)
+
+Run integration pipeline (uses configurable paths):
+```bash
+python src/member2_integration.py \
+  --clean-dir data/clean \
+  --output-dir outputs/integration \
+  --reports-dir reports \
+  --master local[4] \
+  --driver-memory 1536m \
+  --shuffle-partitions 8
+```
+
+Run Member 2 automated unit & integration tests:
+```bash
+python tests/test_member2_integration.py
+```
+
+### Member 2 Join Validation Summary
+
+Verified run (`2026-12-25 04:10:50 UTC`, runtime `1m 33s`, `PySpark 4.2.0`, `local[4]`):
+
+| Join | Key | Join Type | Left In | Right In | Output | Delta | Inner Match | Unmatched L | Unmatched R | Status |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| `orders_customers` | `customer_id` | `LEFT JOIN (broadcast)` | 105,150 | 10,000 | 105,150 | 0 | 105,075 | 75 | 0 | **PASS** |
+| `orders_products` | `product_id` | `LEFT JOIN (broadcast)` | 105,150 | 500 | 105,150 | 0 | 105,075 | 75 | 0 | **PASS** |
+| `orders_payments` | `order_id` | `LEFT JOIN (pre-agg 1:1)` | 105,150 | 88,673 | 105,150 | 0 | 102,152 | 2,998 | 120 | **PASS** |
+| `orders_deliveries` | `order_id` | `LEFT JOIN (latest 1:1)` | 105,150 | 85,468 | 105,150 | 0 | 99,951 | 5,199 | 90 | **PASS** |
+
+- **Multiple payment orders preserved:** `1,280` distinct orders (`2,560` original payment rows in `outputs/integration/multiple_payment_orders/`)
+- **Multiple delivery orders preserved:** `0` in current batch (empty schema-preserved Parquet in `outputs/integration/multiple_delivery_orders/`; multi-delivery resolution verified by unit test)
+- **Order-line net revenue reconciliation:** `1,513,056,006.41` before vs. `1,513,056,006.41` after (`diff = 0.00`, **PASS**)
+
+### Member 2 Output Folders & Reports
+
+- **Parquet outputs (`outputs/integration/`, 5.48 MB total excl. `.crc`):**
+  - `outputs/integration/integrated_orders/` (`105,150` rows, `39` cols)
+  - `outputs/integration/unmatched_customers/` (`75` rows)
+  - `outputs/integration/unmatched_products/` (`75` rows)
+  - `outputs/integration/unmatched_payments/` (`120` rows)
+  - `outputs/integration/unmatched_deliveries/` (`90` rows)
+  - `outputs/integration/multiple_payment_orders/` (`2,560` rows)
+  - `outputs/integration/multiple_delivery_orders/` (`0` rows, schema preserved)
+- **CSV Reports & Logs:**
+  - `reports/member2_join_summary.csv`
+  - `reports/member2_unmatched_records.csv`
+  - `reports/member2_reconciliation_report.csv`
+  - `reports/member2_execution.log`
+- **Member 2 Execution Evidence Screenshots:**
+  1. `docs/screenshots/06_member2_inputs_and_keys.png` — Five clean input datasets loaded & primary/foreign key uniqueness checks.
+  2. `docs/screenshots/07_member2_joins_and_validation.png` — Join validation summary (`LEFT`/`INNER`/`LEFT ANTI`) & exception counts.
+  3. `docs/screenshots/08_member2_payments_and_schema.png` — Payment status summary & integrated 39-column schema/sample.
+  4. `docs/screenshots/09_member2_reconciliation_and_outputs.png` — Revenue reconciliation, naive-join proof, Parquet read-back verification & unit test pass summary.

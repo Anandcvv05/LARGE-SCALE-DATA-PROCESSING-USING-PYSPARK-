@@ -1,0 +1,15 @@
+check_name,metric_type,expected_value,actual_value,difference,status,notes
+orders_row_count_preserved,count,105150.0,105150.0,0.0,PASS,integrated_orders row count must equal orders_clean
+orders_distinct_pk_preserved,count,105150.0,105150.0,0.0,PASS,"Distinct (order_id, product_id) count must match orders_clean"
+gross_revenue_non_multiplied,amount,1629830483.93,1629830483.93,0.0,PASS,SUM(quantity * unit_price) before vs after all joins
+total_discount_non_multiplied,amount,116774477.52,116774477.52,0.0,PASS,SUM(discount) before vs after all joins
+net_revenue_non_multiplied,amount,1513056006.41,1513056006.41,0.0,PASS,SUM(quantity * unit_price - discount) before vs after all joins
+customer_match_reconciliation,count,105150.0,105150.0,0.0,PASS,"matched=105075, unmatched=75"
+product_match_reconciliation,count,105150.0,105150.0,0.0,PASS,"matched=105075, unmatched=75"
+payment_order_line_reconciliation,count,105150.0,105150.0,0.0,PASS,"matched=102152, without_payment=2998"
+delivery_order_line_reconciliation,count,105150.0,105150.0,0.0,PASS,"matched=99951, without_delivery=5199"
+payments_clean_row_reconciliation,count,88673.0,88673.0,0.0,PASS,"matched=88553, unmatched=120"
+payments_clean_amount_reconciliation,amount,1472385529.86,1472385529.86,0.0,PASS,"matched=1472203697.33, unmatched=181832.53"
+deliveries_clean_row_reconciliation,count,85468.0,85468.0,0.0,PASS,"matched=85378, unmatched=90"
+naive_payment_join_avoided_rows_info,info,105150.0,106642.0,1492.0,INFO,"Naive direct orders LEFT JOIN payments would add 1,492 duplicate order-line rows"
+naive_payment_join_avoided_revenue_info,info,1513056006.41,1534351615.85,21295609.44,INFO,"Prevented revenue overstatement of 21,295,609.44 via order_id pre-aggregation"
