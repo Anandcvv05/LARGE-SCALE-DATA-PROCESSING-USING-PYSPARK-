@@ -1,0 +1,13 @@
+check_name,metric_type,expected_value,actual_value,difference,status,notes
+row_count_preserved,count,105150.0,105150.0,0.0,PASS,order_line_sales rows == integrated_orders rows
+gross_amount_reconciled,amount,1629830483.93,1629830483.93,0.0,PASS,SUM(gross_amount) vs SUM(quantity * unit_price)
+discount_amount_reconciled,amount,116774477.52,116774477.52,0.0,PASS,SUM(discount_amount) vs SUM(discount)
+net_sales_reconciled,amount,1513056006.41,1513056006.41,0.0,PASS,SUM(net_sales) vs raw formula
+daily_revenue_reconciled,amount,1513056006.41,1513056006.41,0.0,PASS,SUM(daily_revenue.net_sales) == total net_sales
+monthly_revenue_reconciled,amount,1513056006.41,1513056006.41,0.0,PASS,SUM(monthly_revenue.net_sales) == total net_sales
+category_revenue_reconciled,amount,1513056006.41,1513056006.41,0.0,PASS,SUM(category_revenue.net_sales) incl. Unknown == total net_sales
+channel_revenue_reconciled,amount,1513056006.41,1513056006.41,0.0,PASS,SUM(channel_revenue.net_sales) == total net_sales
+customer_ltv_reconciled,amount,1513056006.41,1513056006.41,0.0,PASS,SUM(customer_lifetime_spend.lifetime_net_sales) == total net_sales
+running_daily_revenue_final,amount,1513056006.41,1513056006.41,0.0,PASS,Final running_net_sales == total net_sales
+customer_latest_order_count,count,10075.0,10075.0,0.0,PASS,1 latest order row per distinct customer_id
+delivery_duration_order_grain,count,89834.0,89834.0,0.0,PASS,1 delivery duration row per distinct order_id

@@ -251,3 +251,54 @@ Verified run (`2026-12-25 04:10:50 UTC`, runtime `1m 33s`, `PySpark 4.2.0`, `loc
   2. `docs/screenshots/07_member2_joins_and_validation.png` — Join validation summary (`LEFT`/`INNER`/`LEFT ANTI`) & exception counts.
   3. `docs/screenshots/08_member2_payments_and_schema.png` — Payment status summary & integrated 39-column schema/sample.
   4. `docs/screenshots/09_member2_reconciliation_and_outputs.png` — Revenue reconciliation, naive-join proof, Parquet read-back verification & unit test pass summary.
+
+---
+
+## Team Scope — Member 3 Implementation (Missions 4 & 5)
+
+**Role:** Member 3 – Data Transformation & Analytics Engineer (Tanya)  
+**Assigned Missions:** Missions 4 & 5 – Business Analytics & PySpark Window Functions  
+**Pipeline Entrypoint:** `src/member3_analytics.py`  
+**Unit & Integration Tests:** `tests/test_member3_analytics.py` (`4/4 OK`)  
+**Member 4 Handover Doc:** [docs/member3_handover.md](docs/member3_handover.md)
+
+### What Member 3 Implements
+- Consumes Member 2's validated `outputs/integration/integrated_orders/` (`105,150` rows, `39` cols).
+- **Mission 4 (Business Transformations & Analytics):**
+  - Line-level `gross_amount`, `discount_amount`, and `net_sales` (strictly additive; no summing order-level `payment_amount`).
+  - Daily (`700` days) and monthly (`24` months, with MoM growth) revenue summaries.
+  - Category-wise (`8` categories + `Unknown` bucket for unmatched lines) and channel-wise (`Website`, `Mobile App`, `In-Store`) revenue breakdowns.
+  - Customer lifetime spend (`10,075` customers) and repeat customer identification (`9,984` repeat customers, `99.1%`).
+  - Order-level delivery duration (`89,834` distinct orders) and courier/status summary.
+- **Mission 5 (PySpark Window Functions):**
+  - Top 10 products within each category (`top_10_products_by_category`, `80` rows).
+  - Top 10 customers within each city (`top_10_customers_by_city`, `100` rows).
+  - Each customer's latest order (`customer_latest_order`, `10,075` rows).
+  - Running (cumulative) daily revenue with day-over-day change (`running_daily_revenue`, `700` rows).
+- Verifies all `12/12` reconciliation checks (`diff = 0.00`) and reads back all `13` Parquet folders in `outputs/analytics/`.
+
+### Execution Commands (Member 3)
+
+```bash
+python src/member3_analytics.py \
+  --input-dir outputs/integration/integrated_orders \
+  --output-dir outputs/analytics \
+  --reports-dir reports \
+  --master local[4] \
+  --driver-memory 1536m \
+  --shuffle-partitions 8
+```
+
+```bash
+python tests/test_member3_analytics.py
+```
+
+### Member 3 Key Verified Totals
+- **Gross Amount:** `1,629,830,483.93` | **Discount:** `116,774,477.52` | **Net Sales:** `1,513,056,006.41` (`diff = 0.00` vs. Member 2)
+- **Top Category:** `Electronics` (`904,811,629.52`, `59.80%` share)
+- **Channel Share:** `Website` (`47.89%`), `Mobile App` (`44.02%`), `In-Store` (`8.09%`)
+- **Repeat Customers:** `9,984 / 10,075` (`99.10%`, `99.97%` of net sales)
+
+### Member 3 Output Folders & Reports
+- **Parquet outputs:** `outputs/analytics/` (13 curated folders: `order_line_sales`, `daily_revenue`, `monthly_revenue`, `category_revenue`, `channel_revenue`, `customer_lifetime_spend`, `repeat_customers`, `delivery_duration`, `delivery_duration_summary`, `top_10_products_by_category`, `top_10_customers_by_city`, `customer_latest_order`, `running_daily_revenue`)
+- **CSV Reports & Logs:** `reports/member3_*.csv` and `reports/member3_execution.log`
