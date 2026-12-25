@@ -1,0 +1,34 @@
+FULL SCAN EXECUTION PLAN
+== Physical Plan ==
+* ColumnarToRow (2)
++- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [46]: [order_id#160954, order_date#160955, customer_id#160956, product_id#160957, quantity#160958, unit_price#160959, discount#160960, channel#160961, city#160962, customer_name#160963, email#160964, customer_segment#160965, registration_date#160966, product_name#160967, category#160968, brand#160969, list_price#160970, active_flag#160971, payment_status#160972, payment_method#160973, payment_amount#160974, delivery_status#160975, dispatch_date#160976, delivery_date#160977, courier_partner#160978, payment_date#160979, payment_count#160980, payment_success_amount#160981, payment_methods_all#160982, payment_statuses_all#160983, delivery_count#160984, order_line_count#160985, customer_matched#160986, product_matched#160987, payment_matched#160988, delivery_matched#160989, has_multiple_payments#160990, has_multiple_deliveries#160991, integration_timestamp#160992, gross_amount#160993, discount_amount#160994, net_sales#160995, order_month#160996, delivery_duration_days#160997, year#160998, month#160999]
+Batched: true
+Location: InMemoryFileIndex [file:/C:/Users/cvvan/OneDrive/Desktop/LARGE-SCALE-DATA-PROCESSING-USING-PYSPARK--1/outputs/member4/partitioned_sales]
+ReadSchema: struct<order_id:string,order_date:date,customer_id:string,product_id:string,quantity:int,unit_price:double,discount:double,channel:string,city:string,customer_name:string,email:string,customer_segment:string,registration_date:date,product_name:string,category:string,brand:string,list_price:double,active_flag:boolean,payment_status:string,payment_method:string,payment_amount:double,delivery_status:string,dispatch_date:date,delivery_date:date,courier_partner:string,payment_date:date,payment_count:int,payment_success_amount:double,payment_methods_all:string,payment_statuses_all:string,delivery_count:int,order_line_count:int,customer_matched:boolean,product_matched:boolean,payment_matched:boolean,delivery_matched:boolean,has_multiple_payments:boolean,has_multiple_deliveries:boolean,integration_timestamp:timestamp,gross_amount:double,discount_amount:double,net_sales:double,order_month:string,delivery_duration_days:int>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [46]: [order_id#160954, order_date#160955, customer_id#160956, product_id#160957, quantity#160958, unit_price#160959, discount#160960, channel#160961, city#160962, customer_name#160963, email#160964, customer_segment#160965, registration_date#160966, product_name#160967, category#160968, brand#160969, list_price#160970, active_flag#160971, payment_status#160972, payment_method#160973, payment_amount#160974, delivery_status#160975, dispatch_date#160976, delivery_date#160977, courier_partner#160978, payment_date#160979, payment_count#160980, payment_success_amount#160981, payment_methods_all#160982, payment_statuses_all#160983, delivery_count#160984, order_line_count#160985, customer_matched#160986, product_matched#160987, payment_matched#160988, delivery_matched#160989, has_multiple_payments#160990, has_multiple_deliveries#160991, integration_timestamp#160992, gross_amount#160993, discount_amount#160994, net_sales#160995, order_month#160996, delivery_duration_days#160997, year#160998, month#160999]
+
+
+
+FILTERED EXECUTION PLAN
+== Physical Plan ==
+* ColumnarToRow (2)
++- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [46]: [order_id#160954, order_date#160955, customer_id#160956, product_id#160957, quantity#160958, unit_price#160959, discount#160960, channel#160961, city#160962, customer_name#160963, email#160964, customer_segment#160965, registration_date#160966, product_name#160967, category#160968, brand#160969, list_price#160970, active_flag#160971, payment_status#160972, payment_method#160973, payment_amount#160974, delivery_status#160975, dispatch_date#160976, delivery_date#160977, courier_partner#160978, payment_date#160979, payment_count#160980, payment_success_amount#160981, payment_methods_all#160982, payment_statuses_all#160983, delivery_count#160984, order_line_count#160985, customer_matched#160986, product_matched#160987, payment_matched#160988, delivery_matched#160989, has_multiple_payments#160990, has_multiple_deliveries#160991, integration_timestamp#160992, gross_amount#160993, discount_amount#160994, net_sales#160995, order_month#160996, delivery_duration_days#160997, year#160998, month#160999]
+Batched: true
+Location: InMemoryFileIndex [file:/C:/Users/cvvan/OneDrive/Desktop/LARGE-SCALE-DATA-PROCESSING-USING-PYSPARK--1/outputs/member4/partitioned_sales]
+PartitionFilters: [isnotnull(year#160998), isnotnull(month#160999), (year#160998 = 2026), (month#160999 = 12)]
+ReadSchema: struct<order_id:string,order_date:date,customer_id:string,product_id:string,quantity:int,unit_price:double,discount:double,channel:string,city:string,customer_name:string,email:string,customer_segment:string,registration_date:date,product_name:string,category:string,brand:string,list_price:double,active_flag:boolean,payment_status:string,payment_method:string,payment_amount:double,delivery_status:string,dispatch_date:date,delivery_date:date,courier_partner:string,payment_date:date,payment_count:int,payment_success_amount:double,payment_methods_all:string,payment_statuses_all:string,delivery_count:int,order_line_count:int,customer_matched:boolean,product_matched:boolean,payment_matched:boolean,delivery_matched:boolean,has_multiple_payments:boolean,has_multiple_deliveries:boolean,integration_timestamp:timestamp,gross_amount:double,discount_amount:double,net_sales:double,order_month:string,delivery_duration_days:int>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [46]: [order_id#160954, order_date#160955, customer_id#160956, product_id#160957, quantity#160958, unit_price#160959, discount#160960, channel#160961, city#160962, customer_name#160963, email#160964, customer_segment#160965, registration_date#160966, product_name#160967, category#160968, brand#160969, list_price#160970, active_flag#160971, payment_status#160972, payment_method#160973, payment_amount#160974, delivery_status#160975, dispatch_date#160976, delivery_date#160977, courier_partner#160978, payment_date#160979, payment_count#160980, payment_success_amount#160981, payment_methods_all#160982, payment_statuses_all#160983, delivery_count#160984, order_line_count#160985, customer_matched#160986, product_matched#160987, payment_matched#160988, delivery_matched#160989, has_multiple_payments#160990, has_multiple_deliveries#160991, integration_timestamp#160992, gross_amount#160993, discount_amount#160994, net_sales#160995, order_month#160996, delivery_duration_days#160997, year#160998, month#160999]
+
+

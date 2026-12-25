@@ -1,0 +1,10 @@
+metric,record_count
+Source records,106800
+Accepted records,105150
+Rejected records,1650
+Joined records,105150
+Final output records,105150
+Duplicate joined keys,0
+Unmatched customers,75
+Unmatched products,75
+overall_status,PASS

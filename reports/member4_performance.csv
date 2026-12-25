@@ -1,0 +1,3 @@
+scan_type,year,month,records,execution_time_seconds,spark_partitions
+full_scan,ALL,ALL,105150,0.2325,12
+partition_pruned_scan,2026,12,149,0.0632,4
