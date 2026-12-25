@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Spark / Hadoop temporary files
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+._SUCCESS.crc
+
+# Large generated outputs (keep reports/ and docs/ tracked)
+data/raw/*.csv
+data/clean/
+data/rejected/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

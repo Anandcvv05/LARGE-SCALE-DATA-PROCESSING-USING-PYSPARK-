@@ -1,0 +1,28 @@
+2026-12-25 08:36:01 | INFO    | quickcart.member1 | SparkSession created | app=QuickCart-Member1-Ingestion-DQ | version=3.5.9 | master=local[4] | driver_memory=1536m | shuffle_partitions=8 | timeParserPolicy=CORRECTED
+2026-12-25 08:36:01 | INFO    | quickcart.member1 | Starting QuickCart Member 1 Pipeline | run_ts=2026-12-25 03:06:01 UTC
+2026-12-25 08:36:01 | INFO    | quickcart.member1 | Input dir    : D:\HCL Hackathon\QuickCart – Large-Scale Data Processing Using PySpark\data\raw
+2026-12-25 08:36:01 | INFO    | quickcart.member1 | Clean dir    : D:\HCL Hackathon\QuickCart – Large-Scale Data Processing Using PySpark\data\clean
+2026-12-25 08:36:01 | INFO    | quickcart.member1 | Rejected dir : D:\HCL Hackathon\QuickCart – Large-Scale Data Processing Using PySpark\data\rejected
+2026-12-25 08:36:01 | INFO    | quickcart.member1 | Reports dir  : D:\HCL Hackathon\QuickCart – Large-Scale Data Processing Using PySpark\reports
+2026-12-25 08:36:12 | INFO    | quickcart.member1 | Loaded orders     from orders.csv | source_rows=106,800
+2026-12-25 08:36:12 | INFO    | quickcart.member1 | Loaded customers  from customers.csv | source_rows=10,140
+2026-12-25 08:36:13 | INFO    | quickcart.member1 | Loaded products   from products.csv | source_rows=531
+2026-12-25 08:36:14 | INFO    | quickcart.member1 | Loaded payments   from payments.csv | source_rows=89,703
+2026-12-25 08:36:15 | INFO    | quickcart.member1 | Loaded deliveries from deliveries.csv | source_rows=86,268
+2026-12-25 08:36:15 | INFO    | quickcart.member1 | === Schema Inspection & Sample Records ===
+2026-12-25 08:36:18 | INFO    | quickcart.member1 | === Data Profiling Summaries ===
+2026-12-25 08:36:27 | INFO    | quickcart.member1 | === Mission 2: Running Data Quality Validations ===
+2026-12-25 08:36:39 | INFO    | quickcart.member1 | Reconciliation orders     | source=106,800 | accepted=105,150 | rejected= 1,650 | dup= 400 | diff=0 | status=PASS
+2026-12-25 08:36:41 | INFO    | quickcart.member1 | Reconciliation customers  | source= 10,140 | accepted= 10,000 | rejected=   140 | dup=  40 | diff=0 | status=PASS
+2026-12-25 08:36:43 | INFO    | quickcart.member1 | Reconciliation products   | source=    531 | accepted=    500 | rejected=    31 | dup=   8 | diff=0 | status=PASS
+2026-12-25 08:36:46 | INFO    | quickcart.member1 | Reconciliation payments   | source= 89,703 | accepted= 88,673 | rejected= 1,030 | dup= 250 | diff=0 | status=PASS
+2026-12-25 08:36:49 | INFO    | quickcart.member1 | Reconciliation deliveries | source= 86,268 | accepted= 85,468 | rejected=   800 | dup= 200 | diff=0 | status=PASS
+2026-12-25 08:36:52 | INFO    | quickcart.member1 | Saved Parquet outputs for orders     -> orders_clean | orders_rejected
+2026-12-25 08:36:53 | INFO    | quickcart.member1 | Saved Parquet outputs for customers  -> customers_clean | customers_rejected
+2026-12-25 08:36:53 | INFO    | quickcart.member1 | Saved Parquet outputs for products   -> products_clean | products_rejected
+2026-12-25 08:36:54 | INFO    | quickcart.member1 | Saved Parquet outputs for payments   -> payments_clean | payments_rejected
+2026-12-25 08:36:55 | INFO    | quickcart.member1 | Saved Parquet outputs for deliveries -> deliveries_clean | deliveries_rejected
+2026-12-25 08:36:55 | INFO    | quickcart.member1 | Saved CSV report: D:\HCL Hackathon\QuickCart – Large-Scale Data Processing Using PySpark\reports\member1_data_quality_report.csv (35 rows)
+2026-12-25 08:36:55 | INFO    | quickcart.member1 | Saved CSV report: D:\HCL Hackathon\QuickCart – Large-Scale Data Processing Using PySpark\reports\member1_reconciliation_report.csv (6 rows)
+2026-12-25 08:36:59 | INFO    | quickcart.member1 | Member 1 Pipeline completed successfully | reconciliation=PASS | parquet_verified=True
+2026-12-25 08:37:00 | INFO    | quickcart.member1 | SparkSession stopped cleanly.
