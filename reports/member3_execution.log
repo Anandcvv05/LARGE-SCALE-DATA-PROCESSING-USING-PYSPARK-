@@ -1,0 +1,45 @@
+2026-12-25 10:20:32 | INFO    | quickcart.member3 | SparkSession created | app=QuickCart-Member3-Analytics | version=3.5.9 | master=local[4] | driver_memory=1536m | shuffle_partitions=8
+2026-12-25 10:20:32 | INFO    | quickcart.member3 | Starting QuickCart Member 3 Pipeline | run_ts=2026-12-25 04:50:32 UTC
+2026-12-25 10:20:32 | INFO    | quickcart.member3 | Integrated input dir : e:\HCL5\outputs\integration\integrated_orders
+2026-12-25 10:20:32 | INFO    | quickcart.member3 | Analytics output dir : e:\HCL5\outputs\analytics
+2026-12-25 10:20:32 | INFO    | quickcart.member3 | Reports dir          : e:\HCL5\reports
+2026-12-25 10:20:37 | INFO    | quickcart.member3 | Loaded integrated_orders from e:\HCL5\outputs\integration\integrated_orders | rows=105,150 | cols=39
+2026-12-25 10:20:37 | INFO    | quickcart.member3 | === Mission 4: Business Transformations & Revenue Analytics ===
+2026-12-25 10:20:41 | INFO    | quickcart.member3 | === Mission 5: PySpark Window Functions ===
+2026-12-25 10:20:49 | INFO    | quickcart.member3 | Reconciliation | row_count_preserved              | expected=     105150.00 | actual=     105150.00 | diff=      0.00 | PASS
+2026-12-25 10:20:49 | INFO    | quickcart.member3 | Reconciliation | gross_amount_reconciled          | expected= 1629830483.93 | actual= 1629830483.93 | diff=      0.00 | PASS
+2026-12-25 10:20:49 | INFO    | quickcart.member3 | Reconciliation | discount_amount_reconciled       | expected=  116774477.52 | actual=  116774477.52 | diff=      0.00 | PASS
+2026-12-25 10:20:49 | INFO    | quickcart.member3 | Reconciliation | net_sales_reconciled             | expected= 1513056006.41 | actual= 1513056006.41 | diff=      0.00 | PASS
+2026-12-25 10:20:49 | INFO    | quickcart.member3 | Reconciliation | daily_revenue_reconciled         | expected= 1513056006.41 | actual= 1513056006.41 | diff=      0.00 | PASS
+2026-12-25 10:20:49 | INFO    | quickcart.member3 | Reconciliation | monthly_revenue_reconciled       | expected= 1513056006.41 | actual= 1513056006.41 | diff=      0.00 | PASS
+2026-12-25 10:20:49 | INFO    | quickcart.member3 | Reconciliation | category_revenue_reconciled      | expected= 1513056006.41 | actual= 1513056006.41 | diff=      0.00 | PASS
+2026-12-25 10:20:49 | INFO    | quickcart.member3 | Reconciliation | channel_revenue_reconciled       | expected= 1513056006.41 | actual= 1513056006.41 | diff=      0.00 | PASS
+2026-12-25 10:20:49 | INFO    | quickcart.member3 | Reconciliation | customer_ltv_reconciled          | expected= 1513056006.41 | actual= 1513056006.41 | diff=      0.00 | PASS
+2026-12-25 10:20:49 | INFO    | quickcart.member3 | Reconciliation | running_daily_revenue_final      | expected= 1513056006.41 | actual= 1513056006.41 | diff=      0.00 | PASS
+2026-12-25 10:20:49 | INFO    | quickcart.member3 | Reconciliation | customer_latest_order_count      | expected=      10075.00 | actual=      10075.00 | diff=      0.00 | PASS
+2026-12-25 10:20:49 | INFO    | quickcart.member3 | Reconciliation | delivery_duration_order_grain    | expected=      89834.00 | actual=      89834.00 | diff=      0.00 | PASS
+2026-12-25 10:20:58 | INFO    | quickcart.member3 | Saved Parquet output: order_line_sales -> e:\HCL5\outputs\analytics\order_line_sales
+2026-12-25 10:20:58 | INFO    | quickcart.member3 | Saved Parquet output: daily_revenue -> e:\HCL5\outputs\analytics\daily_revenue
+2026-12-25 10:20:59 | INFO    | quickcart.member3 | Saved Parquet output: monthly_revenue -> e:\HCL5\outputs\analytics\monthly_revenue
+2026-12-25 10:21:00 | INFO    | quickcart.member3 | Saved Parquet output: category_revenue -> e:\HCL5\outputs\analytics\category_revenue
+2026-12-25 10:21:00 | INFO    | quickcart.member3 | Saved Parquet output: channel_revenue -> e:\HCL5\outputs\analytics\channel_revenue
+2026-12-25 10:21:01 | INFO    | quickcart.member3 | Saved Parquet output: customer_lifetime_spend -> e:\HCL5\outputs\analytics\customer_lifetime_spend
+2026-12-25 10:21:01 | INFO    | quickcart.member3 | Saved Parquet output: repeat_customers -> e:\HCL5\outputs\analytics\repeat_customers
+2026-12-25 10:21:02 | INFO    | quickcart.member3 | Saved Parquet output: delivery_duration -> e:\HCL5\outputs\analytics\delivery_duration
+2026-12-25 10:21:03 | INFO    | quickcart.member3 | Saved Parquet output: delivery_duration_summary -> e:\HCL5\outputs\analytics\delivery_duration_summary
+2026-12-25 10:21:04 | INFO    | quickcart.member3 | Saved Parquet output: top_10_products_by_category -> e:\HCL5\outputs\analytics\top_10_products_by_category
+2026-12-25 10:21:04 | INFO    | quickcart.member3 | Saved Parquet output: top_10_customers_by_city -> e:\HCL5\outputs\analytics\top_10_customers_by_city
+2026-12-25 10:21:05 | INFO    | quickcart.member3 | Saved Parquet output: customer_latest_order -> e:\HCL5\outputs\analytics\customer_latest_order
+2026-12-25 10:21:06 | INFO    | quickcart.member3 | Saved Parquet output: running_daily_revenue -> e:\HCL5\outputs\analytics\running_daily_revenue
+2026-12-25 10:21:06 | INFO    | quickcart.member3 | Saved CSV report: e:\HCL5\reports\member3_daily_revenue.csv (700 rows)
+2026-12-25 10:21:06 | INFO    | quickcart.member3 | Saved CSV report: e:\HCL5\reports\member3_monthly_revenue.csv (24 rows)
+2026-12-25 10:21:07 | INFO    | quickcart.member3 | Saved CSV report: e:\HCL5\reports\member3_category_revenue.csv (9 rows)
+2026-12-25 10:21:07 | INFO    | quickcart.member3 | Saved CSV report: e:\HCL5\reports\member3_channel_revenue.csv (3 rows)
+2026-12-25 10:21:07 | INFO    | quickcart.member3 | Saved CSV report: e:\HCL5\reports\member3_repeat_customer_summary.csv (2 rows)
+2026-12-25 10:21:08 | INFO    | quickcart.member3 | Saved CSV report: e:\HCL5\reports\member3_delivery_duration_summary.csv (37 rows)
+2026-12-25 10:21:09 | INFO    | quickcart.member3 | Saved CSV report: e:\HCL5\reports\member3_top_10_products_by_category.csv (80 rows)
+2026-12-25 10:21:09 | INFO    | quickcart.member3 | Saved CSV report: e:\HCL5\reports\member3_top_10_customers_by_city.csv (100 rows)
+2026-12-25 10:21:10 | INFO    | quickcart.member3 | Saved CSV report: e:\HCL5\reports\member3_running_daily_revenue.csv (700 rows)
+2026-12-25 10:21:10 | INFO    | quickcart.member3 | Saved CSV report: e:\HCL5\reports\member3_reconciliation_report.csv (12 rows)
+2026-12-25 10:21:18 | INFO    | quickcart.member3 | Member 3 Pipeline completed successfully | reconciliation=PASS | parquet_verified=True
+2026-12-25 10:21:18 | INFO    | quickcart.member3 | SparkSession stopped cleanly.
