@@ -1,0 +1,13 @@
+exception_category,source_dataset,join_key,record_count,distinct_key_count,distinct_order_id_count,preserved_in,notes
+unmatched_customers,orders_clean,customer_id,75,75,75,outputs/integration/unmatched_customers,Order-lines whose customer_id is absent from customers_clean
+unmatched_products,orders_clean,product_id,75,75,75,outputs/integration/unmatched_products,Order-lines whose product_id is absent from products_clean
+orders_without_payments,orders_clean,order_id,2998,2561,2561,outputs/integration/integrated_orders (payment_matched=false),Order-lines with no matching payment record in payments_clean
+unmatched_payments,payments_clean,order_id,120,120,120,outputs/integration/unmatched_payments,Payment records whose order_id is absent from orders_clean
+orders_without_deliveries,orders_clean,order_id,5199,4456,4456,outputs/integration/integrated_orders (delivery_matched=false),Order-lines with no matching delivery record in deliveries_clean
+unmatched_deliveries,deliveries_clean,order_id,90,90,90,outputs/integration/unmatched_deliveries,Delivery records whose order_id is absent from orders_clean
+multiple_payment_orders,payments_clean,order_id,2560,1280,1280,outputs/integration/multiple_payment_orders,All original payment rows belonging to order_ids with >1 payment record
+multiple_delivery_orders,deliveries_clean,order_id,0,0,0,outputs/integration/multiple_delivery_orders,All original delivery rows belonging to order_ids with >1 delivery record
+payment_status_SUCCESS,payments_clean,payment_status,77519,1,76239,payments_clean (aggregated into integrated_orders),total_amount=1285854127.91; matched_order_payments=77399; unmatched_order_payments=120
+payment_status_PENDING,payments_clean,payment_status,4354,1,4354,payments_clean (aggregated into integrated_orders),total_amount=73482499.93; matched_order_payments=4354; unmatched_order_payments=0
+payment_status_FAILED,payments_clean,payment_status,4240,1,4240,payments_clean (aggregated into integrated_orders),total_amount=70754564.09; matched_order_payments=4240; unmatched_order_payments=0
+payment_status_REFUNDED,payments_clean,payment_status,2560,1,2560,payments_clean (aggregated into integrated_orders),total_amount=42294337.93; matched_order_payments=2560; unmatched_order_payments=0

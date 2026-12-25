@@ -1,0 +1,54 @@
+2026-12-25 09:40:50 | INFO    | quickcart.member2 | SparkSession created | app=QuickCart-Member2-Integration | version=4.2.0 | master=local[4] | driver_memory=1536m | shuffle_partitions=8
+2026-12-25 09:40:50 | INFO    | quickcart.member2 | Starting QuickCart Member 2 Pipeline | run_ts=2026-12-25 04:10:50 UTC
+2026-12-25 09:40:50 | INFO    | quickcart.member2 | Clean input dir : C:\Users\jabi9\Downloads\hackathon\pyspark\data\clean
+2026-12-25 09:40:50 | INFO    | quickcart.member2 | Output dir      : C:\Users\jabi9\Downloads\hackathon\pyspark\outputs\integration
+2026-12-25 09:40:50 | INFO    | quickcart.member2 | Reports dir     : C:\Users\jabi9\Downloads\hackathon\pyspark\reports
+2026-12-25 09:40:57 | INFO    | quickcart.member2 | Loaded orders_clean from C:\Users\jabi9\Downloads\hackathon\pyspark\data\clean\orders_clean | rows=105,150
+2026-12-25 09:40:57 | INFO    | quickcart.member2 | Loaded customers_clean from C:\Users\jabi9\Downloads\hackathon\pyspark\data\clean\customers_clean | rows=10,000
+2026-12-25 09:40:58 | INFO    | quickcart.member2 | Loaded products_clean from C:\Users\jabi9\Downloads\hackathon\pyspark\data\clean\products_clean | rows=500
+2026-12-25 09:40:59 | INFO    | quickcart.member2 | Loaded payments_clean from C:\Users\jabi9\Downloads\hackathon\pyspark\data\clean\payments_clean | rows=88,673
+2026-12-25 09:40:59 | INFO    | quickcart.member2 | Loaded deliveries_clean from C:\Users\jabi9\Downloads\hackathon\pyspark\data\clean\deliveries_clean | rows=85,468
+2026-12-25 09:40:59 | INFO    | quickcart.member2 | === Inspecting Five Cleaned Input Datasets ===
+2026-12-25 09:41:05 | INFO    | quickcart.member2 | Key check | dataset=orders_clean       | keys=order_id,product_id | rows=105,150 | distinct=105,150 | dup_groups=0 | extra_rows=0
+2026-12-25 09:41:06 | INFO    | quickcart.member2 | Key check | dataset=orders_clean[order_id] | keys=order_id | rows=105,150 | distinct=89,834 | dup_groups=12,619 | extra_rows=15,316
+2026-12-25 09:41:08 | INFO    | quickcart.member2 | Key check | dataset=customers_clean    | keys=customer_id | rows=10,000 | distinct=10,000 | dup_groups=0 | extra_rows=0
+2026-12-25 09:41:09 | INFO    | quickcart.member2 | Key check | dataset=products_clean     | keys=product_id | rows=500 | distinct=500 | dup_groups=0 | extra_rows=0
+2026-12-25 09:41:10 | INFO    | quickcart.member2 | Key check | dataset=payments_clean     | keys=payment_id | rows=88,673 | distinct=88,673 | dup_groups=0 | extra_rows=0
+2026-12-25 09:41:11 | INFO    | quickcart.member2 | Key check | dataset=payments_clean[order_id] | keys=order_id | rows=88,673 | distinct=87,393 | dup_groups=1,280 | extra_rows=1,280
+2026-12-25 09:41:12 | INFO    | quickcart.member2 | Key check | dataset=deliveries_clean   | keys=delivery_id | rows=85,468 | distinct=85,468 | dup_groups=0 | extra_rows=0
+2026-12-25 09:41:12 | INFO    | quickcart.member2 | Key check | dataset=deliveries_clean[order_id] | keys=order_id | rows=85,468 | distinct=85,468 | dup_groups=0 | extra_rows=0
+2026-12-25 09:41:12 | INFO    | quickcart.member2 | === Identifying Unmatched Records (LEFT ANTI JOIN) ===
+2026-12-25 09:41:13 | INFO    | quickcart.member2 | === Mission 3: Executing Multi-Source Joins ===
+2026-12-25 09:41:17 | INFO    | quickcart.member2 | Join validation | orders_customers       | left=105,150 | right_in=10,000 | right_join=10,000 | out=105,150 | delta=+0 | inner=105,075 | left_unmatched=75 | right_unmatched=0 | out_dups=0 | status=PASS
+2026-12-25 09:41:20 | INFO    | quickcart.member2 | Join validation | orders_products        | left=105,150 | right_in=500 | right_join=500 | out=105,150 | delta=+0 | inner=105,075 | left_unmatched=75 | right_unmatched=0 | out_dups=0 | status=PASS
+2026-12-25 09:41:26 | INFO    | quickcart.member2 | Join validation | orders_payments        | left=105,150 | right_in=88,673 | right_join=87,393 | out=105,150 | delta=+0 | inner=102,152 | left_unmatched=2,998 | right_unmatched=120 | out_dups=0 | status=PASS
+2026-12-25 09:41:29 | INFO    | quickcart.member2 | Payment exceptions | multi_payment_orders=1,280 (2,560 rows) | orders_without_payment_distinct=2,561 | unmatched_payment_rows=120
+2026-12-25 09:41:38 | INFO    | quickcart.member2 | Join validation | orders_deliveries      | left=105,150 | right_in=85,468 | right_join=85,468 | out=105,150 | delta=+0 | inner=99,951 | left_unmatched=5,199 | right_unmatched=90 | out_dups=0 | status=PASS
+2026-12-25 09:41:39 | INFO    | quickcart.member2 | Delivery exceptions | multi_delivery_orders=0 (0 rows) | orders_without_delivery_distinct=4,456 | unmatched_delivery_rows=90
+2026-12-25 09:41:44 | INFO    | quickcart.member2 | Integrated dataset materialized | rows=105,150 | cols=39 | grain=(order_id, product_id)
+2026-12-25 09:41:57 | INFO    | quickcart.member2 | Reconciliation | orders_row_count_preserved               | expected=     105150.00 | actual=     105150.00 | diff=        0.00 | PASS
+2026-12-25 09:41:57 | INFO    | quickcart.member2 | Reconciliation | orders_distinct_pk_preserved             | expected=     105150.00 | actual=     105150.00 | diff=        0.00 | PASS
+2026-12-25 09:41:57 | INFO    | quickcart.member2 | Reconciliation | gross_revenue_non_multiplied             | expected= 1629830483.93 | actual= 1629830483.93 | diff=        0.00 | PASS
+2026-12-25 09:41:57 | INFO    | quickcart.member2 | Reconciliation | total_discount_non_multiplied            | expected=  116774477.52 | actual=  116774477.52 | diff=        0.00 | PASS
+2026-12-25 09:41:57 | INFO    | quickcart.member2 | Reconciliation | net_revenue_non_multiplied               | expected= 1513056006.41 | actual= 1513056006.41 | diff=        0.00 | PASS
+2026-12-25 09:41:57 | INFO    | quickcart.member2 | Reconciliation | customer_match_reconciliation            | expected=     105150.00 | actual=     105150.00 | diff=        0.00 | PASS
+2026-12-25 09:41:57 | INFO    | quickcart.member2 | Reconciliation | product_match_reconciliation             | expected=     105150.00 | actual=     105150.00 | diff=        0.00 | PASS
+2026-12-25 09:41:57 | INFO    | quickcart.member2 | Reconciliation | payment_order_line_reconciliation        | expected=     105150.00 | actual=     105150.00 | diff=        0.00 | PASS
+2026-12-25 09:41:57 | INFO    | quickcart.member2 | Reconciliation | delivery_order_line_reconciliation       | expected=     105150.00 | actual=     105150.00 | diff=        0.00 | PASS
+2026-12-25 09:41:57 | INFO    | quickcart.member2 | Reconciliation | payments_clean_row_reconciliation        | expected=      88673.00 | actual=      88673.00 | diff=        0.00 | PASS
+2026-12-25 09:41:57 | INFO    | quickcart.member2 | Reconciliation | payments_clean_amount_reconciliation     | expected= 1472385529.86 | actual= 1472385529.86 | diff=        0.00 | PASS
+2026-12-25 09:41:57 | INFO    | quickcart.member2 | Reconciliation | deliveries_clean_row_reconciliation      | expected=      85468.00 | actual=      85468.00 | diff=        0.00 | PASS
+2026-12-25 09:41:57 | INFO    | quickcart.member2 | Reconciliation | naive_payment_join_avoided_rows_info     | expected=     105150.00 | actual=     106642.00 | diff=     1492.00 | INFO
+2026-12-25 09:41:57 | INFO    | quickcart.member2 | Reconciliation | naive_payment_join_avoided_revenue_info  | expected= 1513056006.41 | actual= 1534351615.85 | diff= 21295609.44 | INFO
+2026-12-25 09:42:03 | INFO    | quickcart.member2 | Saved Parquet output: integrated_orders -> C:\Users\jabi9\Downloads\hackathon\pyspark\outputs\integration\integrated_orders
+2026-12-25 09:42:04 | INFO    | quickcart.member2 | Saved Parquet output: unmatched_customers -> C:\Users\jabi9\Downloads\hackathon\pyspark\outputs\integration\unmatched_customers
+2026-12-25 09:42:04 | INFO    | quickcart.member2 | Saved Parquet output: unmatched_products -> C:\Users\jabi9\Downloads\hackathon\pyspark\outputs\integration\unmatched_products
+2026-12-25 09:42:05 | INFO    | quickcart.member2 | Saved Parquet output: unmatched_payments -> C:\Users\jabi9\Downloads\hackathon\pyspark\outputs\integration\unmatched_payments
+2026-12-25 09:42:06 | INFO    | quickcart.member2 | Saved Parquet output: unmatched_deliveries -> C:\Users\jabi9\Downloads\hackathon\pyspark\outputs\integration\unmatched_deliveries
+2026-12-25 09:42:08 | INFO    | quickcart.member2 | Saved Parquet output: multiple_payment_orders -> C:\Users\jabi9\Downloads\hackathon\pyspark\outputs\integration\multiple_payment_orders
+2026-12-25 09:42:09 | INFO    | quickcart.member2 | Saved Parquet output: multiple_delivery_orders -> C:\Users\jabi9\Downloads\hackathon\pyspark\outputs\integration\multiple_delivery_orders
+2026-12-25 09:42:09 | INFO    | quickcart.member2 | Saved CSV report: C:\Users\jabi9\Downloads\hackathon\pyspark\reports\member2_join_summary.csv (4 rows)
+2026-12-25 09:42:09 | INFO    | quickcart.member2 | Saved CSV report: C:\Users\jabi9\Downloads\hackathon\pyspark\reports\member2_unmatched_records.csv (12 rows)
+2026-12-25 09:42:09 | INFO    | quickcart.member2 | Saved CSV report: C:\Users\jabi9\Downloads\hackathon\pyspark\reports\member2_reconciliation_report.csv (14 rows)
+2026-12-25 09:42:11 | INFO    | quickcart.member2 | Member 2 Pipeline completed successfully | joins=PASS | reconciliation=PASS | parquet_verified=True
+2026-12-25 09:42:11 | INFO    | quickcart.member2 | SparkSession stopped cleanly.
